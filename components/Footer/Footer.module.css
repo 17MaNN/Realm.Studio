@@ -2,7 +2,7 @@
   --gutter-shift: -5px;
   background-color: var(--color-bg);
   border-top: 1px solid var(--color-border-subtle);
-  padding-block: 2.5rem;
+  padding-block: clamp(2.5rem, 4vw, 3.5rem);
 }
 
 .inner {

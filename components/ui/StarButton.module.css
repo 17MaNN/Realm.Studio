@@ -1,0 +1,19 @@
+/* Doubled selectors beat StarBorder's own padding and font rules regardless of load order */
+.button.button {
+  font-family: var(--font-body);
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.md.md {
+  padding: 1rem 2.2rem;
+  font-size: 1.0625rem;
+}
+
+.sm.sm {
+  margin-top: 0.85rem;
+  padding: 0.65rem 1.2rem;
+  font-size: 0.8125rem;
+}

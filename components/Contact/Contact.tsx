@@ -1,6 +1,8 @@
 import { linktree } from '@/data/links';
 import { Arrow } from '@/components/Doodles/Doodles';
 import ContactForm from './ContactForm';
+import ProximityText from '@/components/ui/ProximityText';
+import StarButton from '@/components/ui/StarButton';
 import styles from './Contact.module.css';
 
 const email = 'hellorealm.studio@gmail.com';
@@ -13,7 +15,7 @@ export default function Contact() {
         <div className={styles.compact}>
           <div>
             <h2 id="contact-heading" className={styles.heading}>
-              Have something to build?
+              <ProximityText label="Have something to build?" />
             </h2>
             <p className={styles.lead}>
               Tell us what you are making. A site, a booking system, or the thing you keep
@@ -24,9 +26,9 @@ export default function Contact() {
           <div className={styles.actions}>
             <div className={styles.ctaWrap}>
               <Arrow className={styles.arrow} />
-              <a href={`mailto:${email}`} className={styles.ctaButton}>
+              <StarButton href={`mailto:${email}`} tone="white">
                 Start a project
-              </a>
+              </StarButton>
               <span className={`hand ${styles.handNote}`}>we reply within a day</span>
             </div>
             <a href={`mailto:${email}`} className={styles.emailLink}>

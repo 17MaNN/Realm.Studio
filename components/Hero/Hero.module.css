@@ -23,6 +23,13 @@
   animation: bloom 14s ease-in-out infinite alternate;
 }
 
+.waves {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
 @keyframes bloom {
   from { transform: translate3d(0, 0, 0) scale(1); }
   to { transform: translate3d(-2%, 3%, 0) scale(1.06); }
@@ -103,19 +110,27 @@
 
 .ctas {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
 }
 
-.ctaButton,
-.ctaGhost {
+/* One line under the button saying what the free reference site is */
+.ctaNote {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--color-muted);
+  max-width: 44ch;
+}
+
+.ctaButton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.9rem 1.9rem;
+  padding: 1rem 2.2rem;
   border-radius: var(--radius-pill);
   font-family: var(--font-body);
-  font-size: 1rem;
+  font-size: 1.0625rem;
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
@@ -131,17 +146,6 @@
 .ctaButton:hover {
   transform: translateY(-2px);
   background-color: var(--color-ink-hover);
-}
-
-.ctaGhost {
-  background-color: transparent;
-  color: var(--color-ink);
-  border: 2px solid var(--color-border-subtle);
-}
-
-.ctaGhost:hover {
-  transform: translateY(-2px);
-  border-color: var(--color-ink);
 }
 
 /* ---------- Project stack ---------- */

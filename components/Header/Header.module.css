@@ -1,188 +1,71 @@
 /* ==========================================================================
    SITE HEADER
-   Links on the left, the wordmark dead centre, links + theme on the right.
-   Below 900px the links fold into a full-screen menu while the wordmark keeps
-   its exact centre position.
+   A floating PillNav on the left, theme toggle on the right. The header
+   itself is transparent and click-through; only the controls take pointer
+   events. PillNav folds into its own menu button when links no longer fit.
    ========================================================================== */
 
 .header {
-  --header-height: 4.25rem;
-
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: 500;
-  padding-top: env(safe-area-inset-top, 0px);
-  border-bottom: 1px solid var(--color-border-subtle);
-  transition: border-color 0.3s ease;
-}
-
-/* Liquid glass lives on a pseudo-element so the fixed mobile panel is not
-   trapped by a backdrop-filter containing block. */
-.header::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(
-    135deg,
-    color-mix(in srgb, var(--color-bg) 66%, transparent) 0%,
-    color-mix(in srgb, var(--color-bg) 40%, transparent) 100%
-  );
-  -webkit-backdrop-filter: blur(24px) saturate(185%) brightness(1.06);
-  backdrop-filter: blur(24px) saturate(185%) brightness(1.06);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.42),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
-    0 14px 36px -26px rgba(0, 0, 0, 0.45);
-}
-
-/* Specular rim: a 1px catch of light along the glass edge */
-.header::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  padding: 1px;
-  background: linear-gradient(
-    160deg,
-    rgba(255, 255, 255, 0.7),
-    rgba(255, 255, 255, 0) 32%,
-    rgba(255, 255, 255, 0) 68%,
-    rgba(255, 255, 255, 0.2)
-  );
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  opacity: 0.55;
+  padding-top: calc(env(safe-area-inset-top, 0px) + 0.9rem);
   pointer-events: none;
 }
 
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .header::before {
-    background: var(--color-bg);
+.bar {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+/* PillNav measures this element to decide when to collapse, so it must be the
+   flexible track and not content-sized. */
+.navWrap {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.navWrap > * {
+  pointer-events: auto;
+}
+
+/* ---------- Larger nav ----------
+   PillNav writes its size tokens as inline styles, so these need !important
+   to win. 62px on desktop (was 44px), 54px on phones. */
+.pillNav {
+  --pn-h: 54px !important;
+  --pn-pad: 5px !important;
+  --pn-inner: 44px !important;
+  --pn-x: 20px !important;
+  --pn-font: 15px !important;
+  --pn-gap: 10px !important;
+  --pn-mark: 46px !important;
+}
+
+@media (min-width: 900px) {
+  .pillNav {
+    --pn-h: 62px !important;
+    --pn-pad: 6px !important;
+    --pn-inner: 50px !important;
+    --pn-x: 26px !important;
+    --pn-font: 16.5px !important;
+    --pn-gap: 12px !important;
+    --pn-mark: 56px !important;
   }
 }
 
-/* Three equal side tracks keep the wordmark in the exact centre of the page,
-   whatever the links on either side weigh. */
-.bar {
-  position: relative;
-  z-index: 2;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  align-items: center;
-  column-gap: clamp(0.5rem, 2vw, 1.5rem);
-  min-height: var(--header-height);
-}
-
-/* ---------- Desktop links ---------- */
-.group {
-  display: flex;
-  align-items: center;
-  gap: 0.125rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.groupLeft {
-  grid-column: 1;
-  grid-row: 1;
-  justify-self: start;
-}
-
-.groupRight {
-  gap: 0.125rem;
-}
-
-.link {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  padding: 0 0.75rem;
-  border-radius: 0.5rem;
-  color: var(--color-muted);
-  font-size: 0.9375rem;
-  font-weight: 500;
-  letter-spacing: 0.005em;
-  text-decoration: none;
-  -webkit-tap-highlight-color: transparent;
-  transition: color 0.22s ease;
-}
-
-.link:hover,
-.link:focus-visible,
-.link[aria-current='location'] {
-  color: var(--color-ink);
-}
-
-/* Width (not transform) animates the underline so reduced-motion users still
-   get the resting state instead of a permanently drawn line. */
-.linkLabel {
-  position: relative;
-  display: inline-block;
-}
-
-.linkLabel::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  bottom: -0.3rem;
-  width: 0;
-  height: 1px;
-  background-color: currentColor;
-  transition: width 0.26s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.link:hover .linkLabel::after,
-.link:focus-visible .linkLabel::after,
-.link[aria-current='location'] .linkLabel::after {
-  width: 100%;
-}
-
-/* ---------- Right cluster: links · divider · theme ---------- */
-.right {
-  grid-column: 3;
-  grid-row: 1;
-  justify-self: end;
-  display: flex;
-  align-items: center;
-  gap: 0.125rem;
-}
-
-.divider {
-  width: 1px;
-  height: 1.1rem;
-  margin-inline: 0.45rem;
-  background-color: var(--color-border-subtle);
-}
-
-/* ---------- Centre wordmark ---------- */
-.logo {
-  grid-column: 2;
-  grid-row: 1;
-  justify-self: center;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 2.75rem;
-  padding-inline: 0.5rem;
-  border-radius: 0.5rem;
-  color: var(--color-ink);
-  text-decoration: none;
-  -webkit-tap-highlight-color: transparent;
-}
-
-/* ---------- Icon controls (menu + theme) ---------- */
+/* ---------- Theme toggle, styled as a glass bubble to match the pills ---------- */
 .iconButton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: 3.375rem;
+  height: 3.375rem;
   padding: 0;
   border: 0;
   border-radius: var(--radius-pill);
@@ -193,145 +76,30 @@
   transition: color 0.2s ease, background-color 0.2s ease;
 }
 
-.iconButton:hover {
-  color: var(--color-ink);
-  background-color: color-mix(in srgb, var(--color-ink) 7%, transparent);
+.iconButton svg {
+  width: 1.375rem;
+  height: 1.375rem;
 }
 
-.iconButton svg {
-  width: 1.125rem;
-  height: 1.125rem;
+@media (min-width: 900px) {
+  .iconButton {
+    width: 3.875rem;
+    height: 3.875rem;
+  }
 }
 
 .themeToggle {
   composes: iconButton;
-}
-
-.menuButton {
-  composes: iconButton;
-  display: none;
-  grid-column: 1;
-  grid-row: 1;
-  justify-self: start;
-  margin-left: -0.375rem;
-  color: var(--color-ink);
-}
-
-/* ---------- Mobile menu ---------- */
-.panel {
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  display: none;
-  flex-direction: column;
-  padding:
-    calc(var(--header-height) + env(safe-area-inset-top, 0px) + 1.75rem)
-    var(--gutter)
-    calc(2rem + env(safe-area-inset-bottom, 0px));
-  background-color: var(--color-bg);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  -webkit-overflow-scrolling: touch;
-  visibility: hidden;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.3s ease, visibility 0s linear 0.3s;
-}
-
-.panel[data-open='true'] {
-  visibility: visible;
-  opacity: 1;
+  flex: none;
   pointer-events: auto;
-  transition: opacity 0.3s ease, visibility 0s linear 0s;
-}
-
-.panelList {
-  width: 100%;
-  max-width: 36rem;
-  margin: 0 auto;
-  padding: 0;
-  list-style: none;
-}
-
-.panelItem {
-  border-top: 1px solid var(--color-border-subtle);
-  opacity: 0;
-  transform: translateY(0.75rem);
-  transition: opacity 0.24s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.panelItem:last-child {
-  border-bottom: 1px solid var(--color-border-subtle);
-}
-
-.panel[data-open='true'] .panelItem {
-  opacity: 1;
-  transform: none;
-  transition-delay: calc(70ms + var(--i, 0) * 45ms);
-}
-
-.panelLink {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  min-height: 4.25rem;
-  padding: clamp(1rem, 3.5vw, 1.35rem) 0.25rem;
   color: var(--color-ink);
-  font-family: var(--font-display);
-  font-size: clamp(1.75rem, 7vw, 2.25rem);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1;
-  text-decoration: none;
-  transition: color 0.2s ease, padding-left 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  /* Same colour as the page and the nav bar */
+  background-color: var(--color-bg);
+  box-shadow:
+    inset 0 0 0 1px var(--color-border-subtle),
+    0 14px 30px -18px rgba(0, 0, 0, 0.5);
 }
 
-.panelLink:hover,
-.panelLink:focus-visible {
-  padding-left: 0.625rem;
-}
-
-.panelLink[aria-current='location'] {
-  color: var(--color-accent);
-}
-
-.panelIndex {
-  color: var(--color-muted);
-  font-family: var(--font-body);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  font-variant-numeric: tabular-nums;
-}
-
-/* ---------- Mobile / tablet ---------- */
-@media (max-width: 899px) {
-  .header {
-    --header-height: 3.75rem;
-  }
-
-  .groupLeft,
-  .groupRight,
-  .divider {
-    display: none;
-  }
-
-  .menuButton {
-    display: inline-flex;
-  }
-
-  .panel {
-    display: flex;
-  }
-
-  .link {
-    font-size: 0.9375rem;
-  }
-}
-
-@media (min-width: 900px) {
-  .panel {
-    display: none;
-  }
+.themeToggle:hover {
+  background-color: color-mix(in srgb, var(--color-ink) 8%, var(--color-bg));
 }

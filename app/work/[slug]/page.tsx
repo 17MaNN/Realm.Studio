@@ -3,6 +3,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { workList } from '@/data/work';
+import JsonLd from '@/components/JsonLd';
+import { SITE, absoluteUrl } from '@/lib/site';
 import styles from './caseStudy.module.css';
 
 interface CaseStudyPageProps {
@@ -18,18 +20,41 @@ export function generateStaticParams() {
   }));
 }
 
+// Only the slugs above exist; anything else is a 404 rather than a runtime render
+export const dynamicParams = false;
+
 export function generateMetadata({ params }: CaseStudyPageProps): Metadata {
   const item = workList.find((w) => w.slug === params.slug);
 
   if (!item) {
     return {
-      title: 'Case Study Not Found · Realm.Studio',
+      title: 'Case study not found',
+      robots: { index: false, follow: false },
     };
   }
 
+  const path = `/work/${item.slug}/`;
+  const title = `${item.title}: Case Study`;
+
   return {
-    title: `${item.title} · Case Study · Realm.Studio`,
+    title,
     description: item.summary,
+    alternates: { canonical: path },
+    openGraph: {
+      type: 'article',
+      url: path,
+      siteName: SITE.name,
+      locale: SITE.locale,
+      title: `${item.title} | ${SITE.name}`,
+      description: item.summary,
+      images: [{ url: item.image, alt: item.imageAlt }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${item.title} | ${SITE.name}`,
+      description: item.summary,
+      images: [item.image],
+    },
   };
 }
 
@@ -40,8 +65,38 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
     notFound();
   }
 
+  const pageUrl = absoluteUrl(`/work/${item.slug}/`);
+  const schema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CreativeWork',
+        '@id': `${pageUrl}#work`,
+        name: item.title,
+        headline: item.title,
+        description: item.summary,
+        url: pageUrl,
+        image: absoluteUrl(item.image),
+        dateCreated: item.year,
+        keywords: item.tags.join(', '),
+        inLanguage: 'en-IN',
+        creator: { '@id': absoluteUrl('/#organization') },
+        publisher: { '@id': absoluteUrl('/#organization') },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: SITE.name, item: absoluteUrl('/') },
+          { '@type': 'ListItem', position: 2, name: 'Selected work', item: absoluteUrl('/#work') },
+          { '@type': 'ListItem', position: 3, name: item.title, item: pageUrl },
+        ],
+      },
+    ],
+  };
+
   return (
     <article className={styles.pageContainer}>
+      <JsonLd data={schema} />
       <div className="container">
         {/* Accessible back link */}
         <Link href="/#work" className={styles.backLink}>

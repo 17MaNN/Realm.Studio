@@ -9,6 +9,10 @@ export interface WorkItem {
   imageFit?: 'cover' | 'contain';
   imageBg?: string;
   imageAlt: string;
+  /** How the image sits in the full-width home carousel (falls back to the case-study settings) */
+  showcaseFit?: 'cover' | 'contain';
+  showcasePosition?: string;
+  showcaseBg?: string;
   /** Optional handwritten caption under the hero image */
   imageNote?: string;
   challenge: string;
@@ -33,6 +37,8 @@ const caseStudies: WorkItem[] = [
     image: '/images/work-hakkasan.png',
     imageFit: 'contain',
     imageBg: '#060a12',
+    showcaseFit: 'cover',
+    showcasePosition: 'center 45%',
     imageAlt: 'Dark luxury dining interface for Hakkasan Mumbai featuring Cantonese menu typography, cocktail highlights, and private dining reservation flow',
     challenge:
       'Hakkasan required an online presence that matched the dark, immersive ambiance of their Bandra flagship while loading instantaneously across variable mobile networks in Mumbai without bloated third-party plugins.',
@@ -79,6 +85,8 @@ const caseStudies: WorkItem[] = [
       'Built a custom real-time table allocation and guest concierge dashboard, eliminating third-party aggregator commissions with live floor plan visualization, shift-based capacity controls, and SMS confirmations.',
     tags: ['Custom CRM', 'Real-Time Sync', 'Front-End Architecture'],
     image: '/images/work-booking.png',
+    showcaseFit: 'contain',
+    showcaseBg: '#F4F4F4',
     imageAlt:
       'Live Table View interface of the Hakkasan Booking Management System displaying real-time floor plans, table statuses (A1–A15), and floor selector controls',
     challenge:
@@ -100,6 +108,7 @@ const caseStudies: WorkItem[] = [
     tags: ['Fine Dining', 'Editorial Design', 'Reservation Flow'],
     image: '/images/workamrithya.webp',
     imageFit: 'cover',
+    showcasePosition: 'center 68%',
     imageAlt:
       'Amrithya homepage: a server carrying a salad bowl and bruschetta through a warm dining room, behind the serif headline A moment that stays. and a gold Reserve a Table button',
     imageNote: 'the whole idea in two words — a moment',
@@ -124,6 +133,7 @@ const caseStudies: WorkItem[] = [
     tags: ['Restaurant & Bar', 'Visual Direction', 'Booking Links'],
     image: '/images/worksosoru.webp',
     imageFit: 'cover',
+    showcasePosition: 'center 66%',
     imageAlt:
       'Sosoru homepage: a cream panel with the headline A quieter kind of feast over a timber dining room with kumiko screens',
     imageNote: 'warm light, slow menu, one obvious button',

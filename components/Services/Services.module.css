@@ -7,7 +7,7 @@
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.5rem;
-  margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
 }
 
 @media (min-width: 900px) {
@@ -59,42 +59,63 @@
   rotate: -1.2deg;
 }
 
-/* ---------- Service rows ---------- */
-.list {
+/* ---------- Service cards (React Bits PixelCard) ---------- */
+.grid {
   list-style: none;
-  display: flex;
-  flex-direction: column;
-}
-
-.item {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 0.65rem 2rem;
-  padding-block: clamp(1.35rem, 2.5vw, 1.9rem);
-  border-top: 1px solid var(--color-border-subtle);
-  align-items: start;
+  gap: clamp(1rem, 2vw, 1.5rem);
 }
 
-.item:last-child {
-  border-bottom: 1px solid var(--color-border-subtle);
-}
-
-@media (min-width: 860px) {
-  .item {
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.35fr) auto;
-    gap: 2.5rem;
+@media (min-width: 760px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-.nameCol {
+.cell {
+  display: flex;
+}
+
+/* PixelCard ships a fixed 300 x 400 dark card. Doubled selectors beat its own
+   [data-theme] rules so the card takes the site's tokens in both themes. */
+.card.card[data-theme] {
+  --pixel-card-surface: var(--color-surface);
+  --pixel-card-edge: var(--color-border-subtle);
+  --pixel-card-edge-active: color-mix(in srgb, var(--color-accent) 55%, transparent);
+  --pixel-card-highlight: transparent;
+  --pixel-card-shadow: 0 22px 44px -30px var(--color-shadow);
+  width: 100%;
+  height: auto;
+  min-height: 21rem;
+  place-items: stretch;
+  user-select: text;
+  color: var(--color-ink);
+}
+
+.card.card:focus-visible {
+  box-shadow: var(--pixel-card-shadow), 0 0 0 3px var(--color-accent);
+}
+
+.body {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  justify-content: space-between;
+  gap: 1.75rem;
+  height: 100%;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  text-align: left;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
 }
 
 .title {
   font-family: var(--font-display);
-  font-size: clamp(1.3rem, 2vw, 1.7rem);
+  font-size: clamp(1.4rem, 2.2vw, 1.85rem);
   font-weight: 800;
   letter-spacing: -0.03em;
   color: var(--color-ink);
@@ -109,30 +130,30 @@
 }
 
 .description {
+  margin-top: 0.4rem;
   font-size: 1.0625rem;
-  color: var(--color-muted);
   line-height: 1.55;
-  max-width: 60ch;
+  color: var(--color-muted);
+  max-width: 46ch;
 }
 
-.priceCol {
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+
+.price {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 0.15rem;
-}
-
-@media (min-width: 860px) {
-  .priceCol {
-    align-items: flex-end;
-    text-align: right;
-    min-width: 10rem;
-  }
+  gap: 0.1rem;
 }
 
 .priceNow {
   font-family: var(--font-display);
-  font-size: 1.5rem;
+  font-size: 1.6rem;
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 1.1;
@@ -140,7 +161,6 @@
 }
 
 .priceLabel {
-  margin-top: 0.1rem;
   font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -148,40 +168,15 @@
   color: var(--color-muted);
 }
 
-/* Booking action, sitting directly under the price */
-.priceCta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-top: 0.7rem;
-  padding: 0.5rem 1rem;
-  border-radius: var(--radius-pill);
-  background-color: var(--color-ink);
-  color: var(--color-on-ink);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  line-height: 1.2;
-  text-decoration: none;
-  white-space: nowrap;
-  border: 2px solid var(--color-ink);
-  transition: transform 0.15s ease, background-color 0.15s ease;
-}
-
-.priceCta:hover {
-  transform: translateY(-2px);
-  background-color: var(--color-ink-hover);
-  border-color: var(--color-ink-hover);
+/* StarButton's small size carries a top margin meant for a stacked layout */
+.foot .cta.cta {
+  margin-top: 0;
 }
 
 .footnote {
-  margin-top: 1.25rem;
+  margin-top: 1.75rem;
   font-size: 0.875rem;
   color: var(--color-muted);
   max-width: 65ch;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .priceCta:hover {
-    transform: none;
-  }
-}

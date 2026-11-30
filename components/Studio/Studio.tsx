@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import ProximityText from '@/components/ui/ProximityText';
 import styles from './Studio.module.css';
 
 const references = [
@@ -60,9 +61,11 @@ export default function Studio() {
           </p>
 
           <h2 id="studio-heading" className={styles.heading}>
-            Small by design.
+            <ProximityText label="Small by design." />
             <br />
-            <span className={styles.headingAccent}>Direct by default.</span>
+            <span className={styles.headingAccent}>
+              <ProximityText label="Direct by default." />
+            </span>
           </h2>
 
           <p className={styles.intro}>

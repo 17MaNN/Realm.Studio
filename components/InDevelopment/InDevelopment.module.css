@@ -1,6 +1,6 @@
 .section {
   --gutter-shift: -10px;
-  padding-bottom: calc(var(--vertical-rhythm) * 0.55);
+  padding-bottom: var(--section-space);
 }
 
 .headerRow {
@@ -8,7 +8,7 @@
   justify-content: space-between;
   align-items: flex-end;
   gap: 1.5rem;
-  margin-bottom: clamp(1.1rem, 2vw, 1.65rem);
+  margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
 }
 
 .eyebrow {
@@ -143,6 +143,23 @@
   height: 100%;
   object-fit: cover;
   display: block;
+}
+
+/* Marks every card as a concept, not client work */
+.badge {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.6rem;
+  z-index: 1;
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-signal);
+  color: var(--color-ink-fixed);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1.2;
 }
 
 .caption {

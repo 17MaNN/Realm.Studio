@@ -11,6 +11,10 @@ import {
   useTransform,
 } from 'framer-motion';
 import type { PointerEvent, ReactNode } from 'react';
+import PatternWaves from '@/components/reactbits/PatternWaves';
+import StarButton from '@/components/ui/StarButton';
+import ProximityText from '@/components/ui/ProximityText';
+import { useSiteTheme } from '@/lib/useSiteTheme';
 import styles from './Hero.module.css';
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -85,6 +89,7 @@ function BrowserCard({ href, title, src, width, height, alt, priority, tilt }: C
 
 export default function Hero() {
   const reduce = useReducedMotion();
+  const dark = useSiteTheme() === 'dark';
   const rawX = useMotionValue(0);
   const rawY = useMotionValue(0);
   const mx = useSpring(rawX, { stiffness: 80, damping: 18, mass: 0.6 });
@@ -113,6 +118,21 @@ export default function Hero() {
       onPointerLeave={onLeave}
     >
       <div className={styles.glow} aria-hidden="true" />
+
+      {/* Interactive WebGL surface; transparent so the glow and theme colour show through */}
+      <div className={styles.waves} aria-hidden="true">
+        <PatternWaves
+          preset="silk"
+          color={dark ? '#7C9BFF' : '#1F4FFF'}
+          backgroundColor="transparent"
+          opacity={dark ? 0.6 : 0.42}
+          fade="edges"
+          fadeSize={0.6}
+          interactive
+          cursorSize={60}
+          cursorStrength={0.6}
+        />
+      </div>
 
       <div className={`container ${styles.layout}`}>
         <div className={styles.copy}>
@@ -147,6 +167,7 @@ export default function Hero() {
                 the visit.
               </motion.span>
             </span>
+            <span className="sr-only"> Web design and development studio in Dehradun</span>
           </h1>
 
           <motion.p
@@ -155,9 +176,14 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.55, ease }}
           >
-            An independent design and development studio in Dehradun. We design and build fast,
-            characterful websites for restaurants, hospitality brands and teams who care how their
-            product feels.
+            <ProximityText
+              block
+              radius={110}
+              falloff="linear"
+              from="'wght' 400"
+              to="'wght' 700"
+              label="An independent design and development studio in Dehradun. We design and build fast, characterful websites for restaurants, hospitality brands and teams who care how their product feels."
+            />
           </motion.p>
 
           <motion.div
@@ -166,15 +192,13 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.7, ease }}
           >
-            <a href="#contact" className={styles.ctaButton}>
+            <StarButton href="#contact" sparkle>
               Book your free reference site
-            </a>
-            <a href="#work" className={styles.ctaGhost}>
-              See selected work
-            </a>
-            <a href="#contact" className={styles.ctaGhost}>
-              Start a project
-            </a>
+            </StarButton>
+            <p className={styles.ctaNote}>
+              A free one-page homepage draft, built around your business so you can judge our
+              work before you commit to anything.
+            </p>
           </motion.div>
         </div>
 

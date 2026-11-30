@@ -23,16 +23,17 @@ export default function InDevelopmentStrip({ items }: InDevelopmentStripProps) {
     <>
       <div className={styles.headerRow}>
         <div>
-          <p className={styles.eyebrow}>Currently building</p>
+          <p className={styles.eyebrow}>In the workshop</p>
           <h2 id="in-development-heading" className={styles.heading}>
-            In the{' '}
             <span className={styles.underlined}>
-              workshop
+              Concept
               <Underline className={styles.underline} />
-            </span>
+            </span>{' '}
+            projects
           </h2>
           <p className={styles.subline}>
-            Restaurant websites, booking systems and hospitality brand sites, mid-build.
+            Self-initiated studies in layout, type and interaction. The brands are invented:
+            these are not client work and none of them are live.
           </p>
         </div>
 
@@ -41,7 +42,7 @@ export default function InDevelopmentStrip({ items }: InDevelopmentStripProps) {
             type="button"
             className={styles.scrollButton}
             onClick={() => scrollByAmount(-260)}
-            aria-label="Scroll left in development items"
+            aria-label="Scroll left through concept projects"
           >
             ←
           </button>
@@ -49,7 +50,7 @@ export default function InDevelopmentStrip({ items }: InDevelopmentStripProps) {
             type="button"
             className={styles.scrollButton}
             onClick={() => scrollByAmount(260)}
-            aria-label="Scroll right in development items"
+            aria-label="Scroll right through concept projects"
           >
             →
           </button>
@@ -60,12 +61,13 @@ export default function InDevelopmentStrip({ items }: InDevelopmentStripProps) {
         ref={stripRef}
         role="region"
         tabIndex={0}
-        aria-label="In development projects carousel"
+        aria-label="Concept projects carousel"
         className={styles.scrollStrip}
       >
         {items.map((item) => (
           <article key={item.id} className={styles.card}>
             <div className={styles.imageFrame}>
+              <span className={styles.badge}>Concept</span>
               <Image
                 src={item.image}
                 alt={item.imageAlt}
