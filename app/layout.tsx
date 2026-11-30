@@ -60,6 +60,9 @@ export const metadata: Metadata = {
     images: [SITE.ogImage],
   },
   formatDetection: { telephone: false },
+  verification: {
+    google: 'fi0gzeypzMpy0xCmtiN1xyFTJeTaeHDpb5Hylcvpc7I',
+  },  
 };
 
 
