@@ -1,0 +1,16 @@
+HTTP/1.1 404 Not Found
+Accept-Ranges: bytes
+Access-Control-Allow-Origin: *
+Age: 994
+Cache-Control: public, max-age=0, must-revalidate
+Content-Disposition: inline; filename="404"
+Content-Length: 21525
+Content-Type: text/html; charset=utf-8
+Date: Mon, 30 Nov 2026 20:37:49 GMT
+Etag: "e89e4eecb6fd96e068d36bd5fb8c9918"
+Last-Modified: Mon, 30 Nov 2026 20:21:14 GMT
+Server: Vercel
+Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+X-Vercel-Cache: HIT
+X-Vercel-Id: bom1::gnqll-1796071069288-a0859cf33336
+
